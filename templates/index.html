@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Фильмотека — КАДР{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Личная коллекция</p>
+        <h1>Фильмы, которые<br>стоит пересмотреть</h1>
+        <p class="hero-text">Небольшая фильмотека: добавляйте картины, ставьте оценки и находите нужное по названию.</p>
+    </div>
+    <a class="button button-primary" href="{{ url_for('add_film') }}">+ Добавить фильм</a>
+</section>
+
+<form class="search" method="get" action="{{ url_for('index') }}">
+    <label class="search-label" for="q">Поиск по названию</label>
+    <div class="search-row">
+        <input id="q" type="search" name="q" value="{{ query }}" placeholder="Например, Интерстеллар">
+        <button class="button" type="submit">Найти</button>
+        {% if query %}
+            <a class="search-reset" href="{{ url_for('index') }}">Сбросить</a>
+        {% endif %}
+    </div>
+</form>
+
+<div class="results-head">
+    <p class="results">
+        {% if query %}
+            По запросу «{{ query }}» найдено: {{ films|length }}
+        {% else %}
+            В коллекции: {{ films|length }}
+        {% endif %}
+    </p>
+</div>
+
+{% if films %}
+    <section class="grid">
+        {% for film in films %}
+            <article class="card">
+                <div class="card-top">
+                    <span class="genre">{{ film.genre }}</span>
+                    <span class="rating">★ {{ "%.1f"|format(film.rating) }}</span>
+                </div>
+                <h2><a href="{{ url_for('film_detail', film_id=film.id) }}">{{ film.title }}</a></h2>
+                <p class="meta">{{ film.year }} · {{ film.director }}</p>
+                <p class="description">{{ film.description|truncate(125) }}</p>
+                <div class="card-actions">
+                    <a class="text-link" href="{{ url_for('film_detail', film_id=film.id) }}">Подробнее →</a>
+                    <a class="text-link muted-link" href="{{ url_for('edit_film', film_id=film.id) }}">Изменить</a>
+                </div>
+            </article>
+        {% endfor %}
+    </section>
+{% else %}
+    <section class="empty">
+        <div class="empty-icon">⌕</div>
+        <h2>Ничего не найдено</h2>
+        <p>Попробуйте другое название или добавьте новый фильм.</p>
+        <a class="button button-primary" href="{{ url_for('add_film') }}">Добавить фильм</a>
+    </section>
+{% endif %}
+{% endblock %}

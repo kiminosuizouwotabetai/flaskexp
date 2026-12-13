@@ -1,0 +1,31 @@
+<div class="field">
+    <label for="title">Название <span class="required">*</span></label>
+    <input id="title" name="title" type="text" required value="{{ form.get('title', '') }}" placeholder="Например, Побег из Шоушенка">
+</div>
+
+<div class="field-row">
+    <div class="field">
+        <label for="director">Режиссёр <span class="required">*</span></label>
+        <input id="director" name="director" type="text" required value="{{ form.get('director', '') }}" placeholder="Имя режиссёра">
+    </div>
+    <div class="field">
+        <label for="year">Год <span class="required">*</span></label>
+        <input id="year" name="year" type="number" min="1888" max="2100" required value="{{ form.get('year', '') }}" placeholder="1994">
+    </div>
+</div>
+
+<div class="field-row">
+    <div class="field">
+        <label for="genre">Жанр <span class="required">*</span></label>
+        <input id="genre" name="genre" type="text" required value="{{ form.get('genre', '') }}" placeholder="драма">
+    </div>
+    <div class="field">
+        <label for="rating">Рейтинг <span class="required">*</span></label>
+        <input id="rating" name="rating" type="number" min="0" max="10" step="0.1" required value="{{ form.get('rating', '') }}" placeholder="9.3">
+    </div>
+</div>
+
+<div class="field">
+    <label for="description">Описание</label>
+    <textarea id="description" name="description" rows="5" placeholder="Коротко о фильме">{{ form.get('description', '') }}</textarea>
+</div>
