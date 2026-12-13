@@ -10,7 +10,7 @@
 - **Delete** — удаление с подтверждением;
 - **Поиск по названию** — форма на главной, параметр `?q=`;
 - данные хранятся в памяти в списке словарей `FILMS`;
-- адаптивная вёрстка на чистом CSS.
+- простая HTML-вёрстка без CSS.
 
 База данных не используется: после перезапуска приложения коллекция
 возвращается к трём демонстрационным фильмам.
@@ -18,26 +18,25 @@
 ## Структура
 
 ```text
-flask_cinema/
+flaskexp/
 ├── app.py
 ├── requirements.txt
 ├── test_app.py
-├── templates/
-│   ├── base.html
-│   ├── index.html
-│   ├── add.html
-│   ├── edit.html
-│   ├── detail.html
-│   ├── _form.html
-│   └── 404.html
-└── static/
-    └── style.css
+├── README.md
+└── templates/
+    ├── base.html
+    ├── index.html
+    ├── add.html
+    ├── edit.html
+    ├── detail.html
+    ├── _form.html
+    └── 404.html
 ```
 
 ## Запуск
 
 ```bash
-cd flask_cinema
+cd flaskexp
 python3 -m venv .venv
 source .venv/bin/activate       # Windows: .venv\Scripts\activate
 pip install -r requirements.txt

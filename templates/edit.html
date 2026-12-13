@@ -3,18 +3,13 @@
 {% block title %}Редактировать — {{ film.title }}{% endblock %}
 
 {% block content %}
-<div class="page-head">
-    <a class="back-link" href="{{ url_for('film_detail', film_id=film.id) }}">← Назад к фильму</a>
-    <p class="eyebrow">Редактирование</p>
-    <h1>{{ film.title }}</h1>
-    <p class="page-subtitle">Измените данные карточки и сохраните результат.</p>
-</div>
+<p><a href="{{ url_for('film_detail', film_id=film.id) }}">← Назад к фильму</a></p>
 
-<form class="form-card" method="post" action="{{ url_for('edit_film', film_id=film.id) }}">
+<h2>Редактировать фильм</h2>
+
+<form method="post" action="{{ url_for('edit_film', film_id=film.id) }}">
     {% include "_form.html" %}
-    <div class="form-actions">
-        <button class="button button-primary" type="submit">Сохранить изменения</button>
-        <a class="button button-ghost" href="{{ url_for('film_detail', film_id=film.id) }}">Отмена</a>
-    </div>
+    <button type="submit">Сохранить</button>
+    <a href="{{ url_for('film_detail', film_id=film.id) }}">Отмена</a>
 </form>
 {% endblock %}

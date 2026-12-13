@@ -3,10 +3,7 @@
 {% block title %}Страница не найдена — КАДР{% endblock %}
 
 {% block content %}
-<section class="empty">
-    <div class="empty-icon">404</div>
-    <h2>Такого фильма нет</h2>
-    <p>Возможно, запись была удалена или ссылка неверна.</p>
-    <a class="button button-primary" href="{{ url_for('index') }}">Вернуться в фильмотеку</a>
-</section>
+<h2>404 — страница не найдена</h2>
+<p>Такого фильма нет или ссылка неверна.</p>
+<p><a href="{{ url_for('index') }}">Вернуться в фильмотеку</a></p>
 {% endblock %}
